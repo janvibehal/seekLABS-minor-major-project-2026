@@ -1,9 +1,19 @@
 
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext.jsx'
 
 function CandidateSidebar() {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    try {
+      await logout()
+      navigate('/login')
+    } catch (error) {
+      console.error('Logout failed:', error)
+    }
+  }
 
   const initial = user?.firstName?.[0]?.toUpperCase() || 'C'
 
@@ -174,6 +184,17 @@ function CandidateSidebar() {
           </NavLink>
 
         </div>
+
+        {/* LOGOUT */}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="mt-3 flex w-full items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/[0.05] px-3.5 py-2.5 text-sm font-medium text-red-400 transition-all duration-200 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300"
+          title="Log out"
+        >
+          <LogoutIcon />
+          <span>Logout</span>
+        </button>
       </div>
 
     </aside>
@@ -218,6 +239,24 @@ function ResultsIcon() {
       <circle cx="7" cy="15" r="1" fill="currentColor" stroke="none" />
       <circle cx="11" cy="11" r="1" fill="currentColor" stroke="none" />
       <circle cx="14" cy="13" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function LogoutIcon() {
+  return (
+    <svg
+      className="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M10 17l5-5-5-5" />
+      <path d="M15 12H3" />
+      <path d="M21 19V5a2 2 0 0 0-2-2h-6" />
     </svg>
   )
 }

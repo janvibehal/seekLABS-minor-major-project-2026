@@ -131,9 +131,9 @@ function Login() {
           >
 
             <img
-              src="/images/logo.png"
-              alt="Qore Logo"
-              className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
+              src="/images/logo-full.png"
+              alt="QORE Logo"
+              className="w-30 object-contain transition-transform duration-300 group-hover:scale-105"
             />
 
 
@@ -268,7 +268,7 @@ function Login() {
 
 
             <span className="text-sm font-medium">
-              Qore
+              QORE
             </span>
 
           </div>
@@ -317,7 +317,7 @@ function Login() {
 
             <p className="mt-2 text-sm leading-6 text-white/40">
 
-              Continue your journey with Qore.
+              Continue your journey with QORE.
 
             </p>
 
@@ -529,7 +529,7 @@ function Login() {
                     </>
                   ) : (
                     <>
-                      Continue to Qore
+                      Continue to QORE
 
                       <span className="transition-transform duration-300 group-hover:translate-x-1">
                         →
@@ -566,7 +566,7 @@ function Login() {
         <footer className="relative z-10 flex shrink-0 items-center justify-between border-t border-white/[0.06] px-7 py-5 text-[9px] uppercase tracking-[0.12em] text-white/25 sm:px-10 lg:px-12">
 
           <span>
-            © 2026 Qore
+            © 2026 QORE
           </span>
 
 

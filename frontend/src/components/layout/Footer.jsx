@@ -61,7 +61,7 @@ function Footer() {
 
                             <span className="text-base font-semibold tracking-[-0.04em]">
 
-                               Qore
+                               QORE
 
                             </span>
 

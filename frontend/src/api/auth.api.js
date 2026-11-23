@@ -1,3 +1,4 @@
+
 import { apiClient, apiRequest, setAccessToken } from '../lib/apiClient.js'
 
 const getUser = (data) => data?.user ?? data ?? null
@@ -22,7 +23,6 @@ export const register = async ({
   return result.data
 }
 
-
 export const login = async ({ email, password }) => {
   const result = await apiRequest('/auth/login', {
     method: 'POST',
@@ -38,7 +38,6 @@ export const login = async ({ email, password }) => {
   return getUser(result.data)
 }
 
-
 export const refresh = async () => {
   try {
     const result = await apiRequest('/auth/refresh', {
@@ -49,12 +48,13 @@ export const refresh = async () => {
 
     setAccessToken(result.data.accessToken)
 
-    return getUser(result.data)
-  } catch {
+    // Restore the authenticated user from the refresh response.
+    return result.data.user ?? null
+  } catch (error) {
+    setAccessToken(null)
     return null
   }
 }
-
 
 export const me = async () => {
   const result = await apiClient.get('/auth/me')
@@ -62,12 +62,13 @@ export const me = async () => {
   return getUser(result.data)
 }
 
-
 export const logout = async () => {
-  await apiRequest('/auth/logout', {
-    method: 'POST',
-    skipRefresh: true,
-  })
-
-  setAccessToken(null)
+  try {
+    await apiRequest('/auth/logout', {
+      method: 'POST',
+      skipRefresh: true,
+    })
+  } finally {
+    setAccessToken(null)
+  }
 }

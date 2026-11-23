@@ -160,9 +160,9 @@ function Signup() {
                     >
 
                         <img
-                            src="/images/logo.png"
-                            alt="Qore Logo"
-                            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                            src="/images/logo-full.png"
+                            alt="QORE Logo"
+                            className="w-30 object-contain transition-transform duration-300 group-hover:scale-105"
                         />
 
 
@@ -279,8 +279,8 @@ function Signup() {
                     >
 
                         <img
-                            src="/images/interviewiq-logo.png"
-                            alt="Qore"
+                            src="/images/logo.png"
+                            alt="QORE"
                             className="h-8 w-8 object-contain"
                         />
 

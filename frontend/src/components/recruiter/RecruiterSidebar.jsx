@@ -77,14 +77,14 @@ function RecruiterSidebar() {
         <div className="flex items-center gap-3">
 
           <img
-            src="/images/logo-Photoroom.png"
-            alt="Qore"
+            src="/images/logo.png"
+            alt="QORE"
             className="h-8 w-8 object-contain"
           />
 
           <div>
             <p className="text-base font-semibold tracking-tight text-white">
-              Qore
+              QORE
             </p>
 
             <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
@@ -222,7 +222,7 @@ function RecruiterSidebar() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 border-t border-white/10 px-7 py-4 text-sm text-neutral-500 transition hover:bg-[#111111]/[0.03] hover:text-white"
+          className="flex w-full items-center gap-3 border-t border-white/10 px-7 py-4 text-sm text-red-500 transition hover:bg-red-500/10 hover:text-red-400"
         >
 
           <LogoutIcon />

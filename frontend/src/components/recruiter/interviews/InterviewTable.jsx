@@ -170,6 +170,27 @@ function InterviewTable({
   return (
     <div className="w-full">
 
+      {/* CREATE INTERVIEW ACTION */}
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div>
+          <p className="text-sm font-semibold text-white">
+            Interview Records
+          </p>
+          <p className="mt-1 text-xs text-zinc-500">
+            View and manage candidate interviews
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleCreateInterview}
+          className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-xs font-semibold text-black transition hover:bg-zinc-200"
+        >
+          <span className="text-base leading-none">+</span>
+          Create Interview
+        </button>
+      </div>
+
       {/* =====================================================
           TABLE HEADER
       ===================================================== */}
