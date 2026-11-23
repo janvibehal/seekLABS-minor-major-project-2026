@@ -657,34 +657,36 @@ function CandidateInterview() {
   // ------------------------------------------------------------
   // SUBMISSION STATE
   // ------------------------------------------------------------
-  if (submittingAssessment) {
-    return (
-      <div className="flex min-h-screen w-full items-center justify-center bg-[#f4f8fc] px-6">
-        <div className="w-full max-w-lg text-center">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl font-semibold text-green-700">
-            ✓
-          </div>
+  
+if (submittingAssessment) {
+  return (
+    <div className="fixed inset-0 z-[100] flex h-dvh w-screen items-center justify-center overflow-hidden bg-[#f4f8fc] px-6">
+      <div className="w-full max-w-lg text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl font-semibold text-green-700">
+          ✓
+        </div>
 
-          <h1 className="text-3xl font-semibold text-gray-900">
-            Thank You for the Attempt
-          </h1>
+        <h1 className="text-3xl font-semibold text-gray-900">
+          Thank You for the Attempt
+        </h1>
 
-          <p className="mt-4 text-lg text-gray-700">
-            Your assessment is being submitted.
-          </p>
+        <p className="mt-4 text-lg text-gray-700">
+          Your assessment is being submitted.
+        </p>
 
-          <p className="mt-2 text-sm text-gray-500">
-            Please do not close or refresh this page.
-          </p>
+        <p className="mt-2 text-sm text-gray-500">
+          Please do not close or refresh this page.
+        </p>
 
-          <div className="mt-8 flex items-center justify-center gap-3 text-sm font-semibold text-gray-700">
-            <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#285b8f]" />
-            Submitting assessment...
-          </div>
+        <div className="mt-8 flex items-center justify-center gap-3 text-sm font-semibold text-gray-700">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#285b8f]" />
+          Submitting assessment...
         </div>
       </div>
-    )
-  }
+    </div>
+  )
+}
+
 
   // ------------------------------------------------------------
   // LOADING STATE

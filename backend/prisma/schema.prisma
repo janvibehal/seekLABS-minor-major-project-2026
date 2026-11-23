@@ -285,6 +285,8 @@ model InterviewQuestion {
 
   order Int @default(0)
 
+  timeAllottedSeconds Int @default(600)
+
   status QuestionStatus @default(PENDING)
 
   createdAt DateTime @default(now())

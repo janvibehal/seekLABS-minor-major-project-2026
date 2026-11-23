@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import InterviewTopBar from './InterviewTopBar'
 import QuestionSidebar from './QuestionSidebar'
@@ -18,109 +19,78 @@ function InterviewLayout({
   onEndInterview,
   ending,
 }) {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] =
-    useState(false)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
 
   const activeIndex = questions.findIndex(
-    (q) => q.id === activeQuestionId,
+    (q) => q.id === activeQuestionId
   )
 
   const selectedQuestion =
-    questions.find(
-      (q) => q.id === viewedQuestionId,
-    ) ??
+    questions.find((q) => q.id === viewedQuestionId) ??
     questions[0] ??
     null
 
   const selectedIndex = questions.findIndex(
-    (q) => q.id === selectedQuestion?.id,
+    (q) => q.id === selectedQuestion?.id
   )
 
-  // ------------------------------------------------------------
-  // SELECT QUESTION
-  // ------------------------------------------------------------
   const handleQuestionSelect = (questionId) => {
     if (sessionEnded) return
-
     onQuestionSelect(questionId)
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#f4f8fc]">
+    <main className="fixed inset-0 z-50 flex h-dvh w-screen min-h-0 flex-col overflow-hidden bg-[#f4f8fc]">
+
+      {/* TOP BAR */}
       <InterviewTopBar
         title={title}
-        currentQuestionNumber={
-          activeIndex >= 0
-            ? activeIndex + 1
-            : 1
-        }
+        currentQuestionNumber={activeIndex >= 0 ? activeIndex + 1 : 1}
         totalQuestions={questions.length}
         timeLabel={timeLabel}
         onEndInterview={onEndInterview}
         ending={ending}
       />
 
+      {/* MAIN WORKSPACE */}
       <div
-        className={`grid min-h-0 flex-1 transition-[grid-template-columns] duration-200 ${
+        className={`grid min-h-0 min-w-0 flex-1 grid-rows-[minmax(0,1fr)] items-stretch overflow-hidden transition-[grid-template-columns] duration-200 ${
           isSidebarCollapsed
             ? 'grid-cols-[64px_minmax(0,0.9fr)_minmax(0,1.1fr)]'
             : 'grid-cols-[220px_minmax(0,0.9fr)_minmax(0,1.1fr)]'
         }`}
       >
-        {/* ------------------------------------------------------
-            QUESTION SIDEBAR
-        ------------------------------------------------------ */}
 
+        {/* QUESTION NAVIGATION */}
         <QuestionSidebar
           questions={questions}
-          currentQuestion={
-            selectedQuestion?.id
-          }
-          onQuestionSelect={
-            handleQuestionSelect
-          }
-          isCollapsed={
-            isSidebarCollapsed
-          }
+          currentQuestion={selectedQuestion?.id}
+          onQuestionSelect={handleQuestionSelect}
+          isCollapsed={isSidebarCollapsed}
           onToggle={() =>
-            setIsSidebarCollapsed(
-              (previous) => !previous,
-            )
+            setIsSidebarCollapsed((previous) => !previous)
           }
         />
 
-        {/* ------------------------------------------------------
-            QUESTION PANEL
-        ------------------------------------------------------ */}
-
-        <div className="flex min-h-0 flex-col">
+        {/* PROBLEM STATEMENT */}
+        <section className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
           <QuestionPanel
             question={selectedQuestion}
-            questionNumber={
-              selectedIndex >= 0
-                ? selectedIndex + 1
-                : 1
-            }
-            totalQuestions={
-              questions.length
-            }
+            questionNumber={selectedIndex >= 0 ? selectedIndex + 1 : 1}
+            totalQuestions={questions.length}
           />
-        </div>
+        </section>
 
-        {/* ------------------------------------------------------
-            CHAT PANEL
-        ------------------------------------------------------ */}
-
+        {/* AI CONVERSATION */}
         <ChatPanel
           messages={messages}
-          onSendMessage={
-            onSendMessage
-          }
+          onSendMessage={onSendMessage}
           sending={sending}
           sessionEnded={sessionEnded}
         />
+
       </div>
-    </div>
+    </main>
   )
 }
 

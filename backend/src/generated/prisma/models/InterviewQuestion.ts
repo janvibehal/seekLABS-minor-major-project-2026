@@ -28,10 +28,12 @@ export type AggregateInterviewQuestion = {
 
 export type InterviewQuestionAvgAggregateOutputType = {
   order: number | null
+  timeAllottedSeconds: number | null
 }
 
 export type InterviewQuestionSumAggregateOutputType = {
   order: number | null
+  timeAllottedSeconds: number | null
 }
 
 export type InterviewQuestionMinAggregateOutputType = {
@@ -39,6 +41,7 @@ export type InterviewQuestionMinAggregateOutputType = {
   interviewId: string | null
   questionId: string | null
   order: number | null
+  timeAllottedSeconds: number | null
   status: $Enums.QuestionStatus | null
   createdAt: Date | null
 }
@@ -48,6 +51,7 @@ export type InterviewQuestionMaxAggregateOutputType = {
   interviewId: string | null
   questionId: string | null
   order: number | null
+  timeAllottedSeconds: number | null
   status: $Enums.QuestionStatus | null
   createdAt: Date | null
 }
@@ -57,6 +61,7 @@ export type InterviewQuestionCountAggregateOutputType = {
   interviewId: number
   questionId: number
   order: number
+  timeAllottedSeconds: number
   status: number
   createdAt: number
   _all: number
@@ -65,10 +70,12 @@ export type InterviewQuestionCountAggregateOutputType = {
 
 export type InterviewQuestionAvgAggregateInputType = {
   order?: true
+  timeAllottedSeconds?: true
 }
 
 export type InterviewQuestionSumAggregateInputType = {
   order?: true
+  timeAllottedSeconds?: true
 }
 
 export type InterviewQuestionMinAggregateInputType = {
@@ -76,6 +83,7 @@ export type InterviewQuestionMinAggregateInputType = {
   interviewId?: true
   questionId?: true
   order?: true
+  timeAllottedSeconds?: true
   status?: true
   createdAt?: true
 }
@@ -85,6 +93,7 @@ export type InterviewQuestionMaxAggregateInputType = {
   interviewId?: true
   questionId?: true
   order?: true
+  timeAllottedSeconds?: true
   status?: true
   createdAt?: true
 }
@@ -94,6 +103,7 @@ export type InterviewQuestionCountAggregateInputType = {
   interviewId?: true
   questionId?: true
   order?: true
+  timeAllottedSeconds?: true
   status?: true
   createdAt?: true
   _all?: true
@@ -190,6 +200,7 @@ export type InterviewQuestionGroupByOutputType = {
   interviewId: string
   questionId: string
   order: number
+  timeAllottedSeconds: number
   status: $Enums.QuestionStatus
   createdAt: Date
   _count: InterviewQuestionCountAggregateOutputType | null
@@ -222,6 +233,7 @@ export type InterviewQuestionWhereInput = {
   interviewId?: Prisma.StringFilter<"InterviewQuestion"> | string
   questionId?: Prisma.StringFilter<"InterviewQuestion"> | string
   order?: Prisma.IntFilter<"InterviewQuestion"> | number
+  timeAllottedSeconds?: Prisma.IntFilter<"InterviewQuestion"> | number
   status?: Prisma.EnumQuestionStatusFilter<"InterviewQuestion"> | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFilter<"InterviewQuestion"> | Date | string
   interview?: Prisma.XOR<Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput>
@@ -233,6 +245,7 @@ export type InterviewQuestionOrderByWithRelationInput = {
   interviewId?: Prisma.SortOrder
   questionId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   interview?: Prisma.InterviewOrderByWithRelationInput
@@ -248,6 +261,7 @@ export type InterviewQuestionWhereUniqueInput = Prisma.AtLeast<{
   interviewId?: Prisma.StringFilter<"InterviewQuestion"> | string
   questionId?: Prisma.StringFilter<"InterviewQuestion"> | string
   order?: Prisma.IntFilter<"InterviewQuestion"> | number
+  timeAllottedSeconds?: Prisma.IntFilter<"InterviewQuestion"> | number
   status?: Prisma.EnumQuestionStatusFilter<"InterviewQuestion"> | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFilter<"InterviewQuestion"> | Date | string
   interview?: Prisma.XOR<Prisma.InterviewScalarRelationFilter, Prisma.InterviewWhereInput>
@@ -259,6 +273,7 @@ export type InterviewQuestionOrderByWithAggregationInput = {
   interviewId?: Prisma.SortOrder
   questionId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.InterviewQuestionCountOrderByAggregateInput
@@ -276,6 +291,7 @@ export type InterviewQuestionScalarWhereWithAggregatesInput = {
   interviewId?: Prisma.StringWithAggregatesFilter<"InterviewQuestion"> | string
   questionId?: Prisma.StringWithAggregatesFilter<"InterviewQuestion"> | string
   order?: Prisma.IntWithAggregatesFilter<"InterviewQuestion"> | number
+  timeAllottedSeconds?: Prisma.IntWithAggregatesFilter<"InterviewQuestion"> | number
   status?: Prisma.EnumQuestionStatusWithAggregatesFilter<"InterviewQuestion"> | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"InterviewQuestion"> | Date | string
 }
@@ -283,6 +299,7 @@ export type InterviewQuestionScalarWhereWithAggregatesInput = {
 export type InterviewQuestionCreateInput = {
   id?: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
   interview: Prisma.InterviewCreateNestedOneWithoutQuestionsInput
@@ -294,6 +311,7 @@ export type InterviewQuestionUncheckedCreateInput = {
   interviewId: string
   questionId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -301,6 +319,7 @@ export type InterviewQuestionUncheckedCreateInput = {
 export type InterviewQuestionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   interview?: Prisma.InterviewUpdateOneRequiredWithoutQuestionsNestedInput
@@ -312,6 +331,7 @@ export type InterviewQuestionUncheckedUpdateInput = {
   interviewId?: Prisma.StringFieldUpdateOperationsInput | string
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -321,6 +341,7 @@ export type InterviewQuestionCreateManyInput = {
   interviewId: string
   questionId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -328,6 +349,7 @@ export type InterviewQuestionCreateManyInput = {
 export type InterviewQuestionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -337,6 +359,7 @@ export type InterviewQuestionUncheckedUpdateManyInput = {
   interviewId?: Prisma.StringFieldUpdateOperationsInput | string
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -361,12 +384,14 @@ export type InterviewQuestionCountOrderByAggregateInput = {
   interviewId?: Prisma.SortOrder
   questionId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type InterviewQuestionAvgOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
 }
 
 export type InterviewQuestionMaxOrderByAggregateInput = {
@@ -374,6 +399,7 @@ export type InterviewQuestionMaxOrderByAggregateInput = {
   interviewId?: Prisma.SortOrder
   questionId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -383,12 +409,14 @@ export type InterviewQuestionMinOrderByAggregateInput = {
   interviewId?: Prisma.SortOrder
   questionId?: Prisma.SortOrder
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type InterviewQuestionSumOrderByAggregateInput = {
   order?: Prisma.SortOrder
+  timeAllottedSeconds?: Prisma.SortOrder
 }
 
 export type InterviewQuestionCreateNestedManyWithoutQuestionInput = {
@@ -482,6 +510,7 @@ export type EnumQuestionStatusFieldUpdateOperationsInput = {
 export type InterviewQuestionCreateWithoutQuestionInput = {
   id?: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
   interview: Prisma.InterviewCreateNestedOneWithoutQuestionsInput
@@ -491,6 +520,7 @@ export type InterviewQuestionUncheckedCreateWithoutQuestionInput = {
   id?: string
   interviewId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -529,6 +559,7 @@ export type InterviewQuestionScalarWhereInput = {
   interviewId?: Prisma.StringFilter<"InterviewQuestion"> | string
   questionId?: Prisma.StringFilter<"InterviewQuestion"> | string
   order?: Prisma.IntFilter<"InterviewQuestion"> | number
+  timeAllottedSeconds?: Prisma.IntFilter<"InterviewQuestion"> | number
   status?: Prisma.EnumQuestionStatusFilter<"InterviewQuestion"> | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFilter<"InterviewQuestion"> | Date | string
 }
@@ -536,6 +567,7 @@ export type InterviewQuestionScalarWhereInput = {
 export type InterviewQuestionCreateWithoutInterviewInput = {
   id?: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
   question: Prisma.QuestionCreateNestedOneWithoutInterviewQuestionsInput
@@ -545,6 +577,7 @@ export type InterviewQuestionUncheckedCreateWithoutInterviewInput = {
   id?: string
   questionId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -579,6 +612,7 @@ export type InterviewQuestionCreateManyQuestionInput = {
   id?: string
   interviewId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -586,6 +620,7 @@ export type InterviewQuestionCreateManyQuestionInput = {
 export type InterviewQuestionUpdateWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   interview?: Prisma.InterviewUpdateOneRequiredWithoutQuestionsNestedInput
@@ -595,6 +630,7 @@ export type InterviewQuestionUncheckedUpdateWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   interviewId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -603,6 +639,7 @@ export type InterviewQuestionUncheckedUpdateManyWithoutQuestionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   interviewId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -611,6 +648,7 @@ export type InterviewQuestionCreateManyInterviewInput = {
   id?: string
   questionId: string
   order?: number
+  timeAllottedSeconds?: number
   status?: $Enums.QuestionStatus
   createdAt?: Date | string
 }
@@ -618,6 +656,7 @@ export type InterviewQuestionCreateManyInterviewInput = {
 export type InterviewQuestionUpdateWithoutInterviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   question?: Prisma.QuestionUpdateOneRequiredWithoutInterviewQuestionsNestedInput
@@ -627,6 +666,7 @@ export type InterviewQuestionUncheckedUpdateWithoutInterviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -635,6 +675,7 @@ export type InterviewQuestionUncheckedUpdateManyWithoutInterviewInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   questionId?: Prisma.StringFieldUpdateOperationsInput | string
   order?: Prisma.IntFieldUpdateOperationsInput | number
+  timeAllottedSeconds?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumQuestionStatusFieldUpdateOperationsInput | $Enums.QuestionStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -646,6 +687,7 @@ export type InterviewQuestionSelect<ExtArgs extends runtime.Types.Extensions.Int
   interviewId?: boolean
   questionId?: boolean
   order?: boolean
+  timeAllottedSeconds?: boolean
   status?: boolean
   createdAt?: boolean
   interview?: boolean | Prisma.InterviewDefaultArgs<ExtArgs>
@@ -657,6 +699,7 @@ export type InterviewQuestionSelectCreateManyAndReturn<ExtArgs extends runtime.T
   interviewId?: boolean
   questionId?: boolean
   order?: boolean
+  timeAllottedSeconds?: boolean
   status?: boolean
   createdAt?: boolean
   interview?: boolean | Prisma.InterviewDefaultArgs<ExtArgs>
@@ -668,6 +711,7 @@ export type InterviewQuestionSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   interviewId?: boolean
   questionId?: boolean
   order?: boolean
+  timeAllottedSeconds?: boolean
   status?: boolean
   createdAt?: boolean
   interview?: boolean | Prisma.InterviewDefaultArgs<ExtArgs>
@@ -679,11 +723,12 @@ export type InterviewQuestionSelectScalar = {
   interviewId?: boolean
   questionId?: boolean
   order?: boolean
+  timeAllottedSeconds?: boolean
   status?: boolean
   createdAt?: boolean
 }
 
-export type InterviewQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "interviewId" | "questionId" | "order" | "status" | "createdAt", ExtArgs["result"]["interviewQuestion"]>
+export type InterviewQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "interviewId" | "questionId" | "order" | "timeAllottedSeconds" | "status" | "createdAt", ExtArgs["result"]["interviewQuestion"]>
 export type InterviewQuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interview?: boolean | Prisma.InterviewDefaultArgs<ExtArgs>
   question?: boolean | Prisma.QuestionDefaultArgs<ExtArgs>
@@ -708,6 +753,7 @@ export type $InterviewQuestionPayload<ExtArgs extends runtime.Types.Extensions.I
     interviewId: string
     questionId: string
     order: number
+    timeAllottedSeconds: number
     status: $Enums.QuestionStatus
     createdAt: Date
   }, ExtArgs["result"]["interviewQuestion"]>
@@ -1139,6 +1185,7 @@ export interface InterviewQuestionFieldRefs {
   readonly interviewId: Prisma.FieldRef<"InterviewQuestion", 'String'>
   readonly questionId: Prisma.FieldRef<"InterviewQuestion", 'String'>
   readonly order: Prisma.FieldRef<"InterviewQuestion", 'Int'>
+  readonly timeAllottedSeconds: Prisma.FieldRef<"InterviewQuestion", 'Int'>
   readonly status: Prisma.FieldRef<"InterviewQuestion", 'QuestionStatus'>
   readonly createdAt: Prisma.FieldRef<"InterviewQuestion", 'DateTime'>
 }

@@ -199,6 +199,7 @@ export const InterviewQuestionScalarFieldEnum = {
   interviewId: 'interviewId',
   questionId: 'questionId',
   order: 'order',
+  timeAllottedSeconds: 'timeAllottedSeconds',
   status: 'status',
   createdAt: 'createdAt'
 } as const

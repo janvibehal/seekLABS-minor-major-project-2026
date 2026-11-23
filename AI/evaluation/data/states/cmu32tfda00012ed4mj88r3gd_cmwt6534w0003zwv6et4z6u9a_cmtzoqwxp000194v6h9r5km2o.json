@@ -1,0 +1,275 @@
+{
+  "candidate_id": "cmu32tfda00012ed4mj88r3gd",
+  "question_id": "cmwt6534w0003zwv6et4z6u9a_cmtzoqwxp000194v6h9r5km2o",
+  "reference_answer_id": "P001-R1",
+  "reference_match_confidence": null,
+  "target_reference_id": "P001-R2",
+  "current_answer": "i dont understand",
+  "nlp_state": {
+    "approach": null,
+    "algorithms": [],
+    "concepts": [],
+    "operations": [],
+    "data_structures": [],
+    "time_complexity": null,
+    "space_complexity": null,
+    "edge_cases": [],
+    "reasoning_summary": null,
+    "assumptions": [],
+    "optimization": null
+  },
+  "scores": {
+    "algorithm_correctness": 90.0,
+    "concept_coverage": 70.0,
+    "completeness": 65.0,
+    "complexity": 95.0
+  },
+  "primary_classification": "Partially Correct",
+  "secondary_classification": null,
+  "adaptive_classifications": [],
+  "primary_adaptive_gap": "Concept Gap",
+  "evidence": {
+    "algorithm_correctness": "The candidate's answer only says \"i dont understand\" and does not describe any algorithm or procedure to solve the problem.",
+    "logical_reasoning": "No reasoning or explanation is provided in the candidate's response.",
+    "concept_coverage": "The candidate does not mention any technical concepts related to the problem.",
+    "completeness": "The answer does not address any part of the required solution (approach, steps, result, etc.).",
+    "data_structure": "No data structure is mentioned or implied in the candidate's response.",
+    "complexity": "The candidate provides no complexity analysis or claims.",
+    "edge_cases": "The candidate does not discuss or mention any edge cases."
+  },
+  "history": [
+    {
+      "turn_number": 1,
+      "candidate_answer": "two loops add value of index i and value of index j to check against target",
+      "reference_answer_id": "P001-R1",
+      "reference_match_confidence": null,
+      "target_reference_id": "P001-R2",
+      "scores": {
+        "algorithm_correctness": 80.0,
+        "logical_reasoning": null,
+        "concept_coverage": 70.0,
+        "completeness": 40.0,
+        "data_structure": null,
+        "complexity": null,
+        "edge_cases": null
+      },
+      "primary_classification": "Partially Correct",
+      "secondary_classification": null,
+      "adaptive_classifications": [
+        "Completeness Gap"
+      ],
+      "primary_adaptive_gap": "Completeness Gap",
+      "evidence": {
+        "algorithm_correctness": "The candidate states \"two loops add value of index i and value of index j to check against target\", which describes a brute‑force pairwise check using nested loops. This approach, if implemented to return the indices when the sum matches the target, correctly solves the Two Sum problem.",
+        "logical_reasoning": "The answer provides only a brief procedural description and does not explain why the approach works or justify any design decisions.",
+        "concept_coverage": "The candidate mentions the use of two loops and the operations of adding values at indices i and j and comparing the sum to the target, covering the core concepts of iteration and arithmetic comparison needed for a brute‑force solution.",
+        "completeness": "While the candidate identifies the main looping idea, the response omits essential details such as returning the found indices, handling input constraints, and any discussion of result production, making the solution incomplete.",
+        "data_structure": "No specific data structure (e.g., array, hash map) is mentioned or described in the candidate's answer.",
+        "complexity": "The candidate does not provide any analysis of time or space complexity.",
+        "edge_cases": "The answer does not address any edge cases such as duplicate values, negative numbers, or minimal input sizes."
+      },
+      "current_interviewer_question": "Please explain your approach for solving Two Sum.",
+      "nlp_state": {
+        "original_answer": "two loops add value of index i and value of index j to check against target",
+        "normalized_answer": "two loops add value of index i and value of index j to check against target",
+        "concepts_detected": [
+          "loops",
+          "add values at indices i and j",
+          "compare sum to target"
+        ],
+        "reasoning": [],
+        "complexity_claim": {
+          "time": null,
+          "space": null
+        },
+        "approach": "use two loops to add values at indices i and j and compare to target",
+        "algorithms": [],
+        "concepts": [
+          "loops"
+        ],
+        "operations": [
+          "add values at indices i and j",
+          "compare sum to target"
+        ],
+        "data_structures": [],
+        "time_complexity": null,
+        "space_complexity": null,
+        "edge_cases": [],
+        "reasoning_summary": null,
+        "assumptions": [],
+        "optimization": null,
+        "extraction_source": "llm"
+      },
+      "evaluation_status": "assessed"
+    },
+    {
+      "turn_number": 2,
+      "candidate_answer": "if sum of i and j matches the target we return i and j from then and ther only",
+      "reference_answer_id": "P001-R1",
+      "reference_match_confidence": null,
+      "target_reference_id": "P001-R2",
+      "scores": {
+        "algorithm_correctness": null,
+        "logical_reasoning": null,
+        "concept_coverage": null,
+        "completeness": null,
+        "data_structure": null,
+        "complexity": null,
+        "edge_cases": null
+      },
+      "primary_classification": "Partially Correct",
+      "secondary_classification": null,
+      "adaptive_classifications": [],
+      "primary_adaptive_gap": "Complexity Gap",
+      "evidence": {
+        "algorithm_correctness": "The candidate only states a condition \"if sum of i and j matches the target we return i and j\" without describing how i and j are selected or iterated over, so there is insufficient information to judge whether the algorithm would correctly solve the problem.",
+        "logical_reasoning": "The answer provides no explanation or justification of why checking the sum of i and j would find the required pair; no reasoning is presented.",
+        "concept_coverage": "The candidate does not mention any technical concepts such as loops, arrays, or hash tables; only a brief condition is given, which is insufficient to assess concept coverage.",
+        "completeness": "The response lacks details on input handling, iteration over elements, output format, and other required steps, so completeness cannot be evaluated.",
+        "data_structure": "No data structure is explicitly identified or described in the candidate's answer.",
+        "complexity": "The candidate does not provide any time or space complexity analysis.",
+        "edge_cases": "No edge cases are discussed or implied in the answer."
+      },
+      "current_interviewer_question": "Can you detail how your solution returns the two indices and handles edge cases like duplicate values or minimal input sizes?",
+      "nlp_state": {
+        "original_answer": "if sum of i and j matches the target we return i and j from then and ther only",
+        "normalized_answer": "if sum of i and j matches the target we return i and j from then and ther only",
+        "concepts_detected": [
+          "compute sum of i and j",
+          "compare sum to target",
+          "return i and j"
+        ],
+        "reasoning": [],
+        "complexity_claim": {
+          "time": null,
+          "space": null
+        },
+        "approach": "Check if sum of i and j matches the target and return the indices",
+        "algorithms": [],
+        "concepts": [],
+        "operations": [
+          "compute sum of i and j",
+          "compare sum to target",
+          "return i and j"
+        ],
+        "data_structures": [],
+        "time_complexity": null,
+        "space_complexity": null,
+        "edge_cases": [],
+        "reasoning_summary": null,
+        "assumptions": [],
+        "optimization": null,
+        "extraction_source": "llm"
+      },
+      "evaluation_status": "unassessed"
+    },
+    {
+      "turn_number": 3,
+      "candidate_answer": "O(n^2) time complexity and O(1) space",
+      "reference_answer_id": "P001-R1",
+      "reference_match_confidence": null,
+      "target_reference_id": "P001-R2",
+      "scores": {
+        "algorithm_correctness": 90.0,
+        "logical_reasoning": null,
+        "concept_coverage": 70.0,
+        "completeness": 65.0,
+        "data_structure": null,
+        "complexity": 95.0,
+        "edge_cases": null
+      },
+      "primary_classification": "Partially Correct",
+      "secondary_classification": null,
+      "adaptive_classifications": [],
+      "primary_adaptive_gap": "Edge-Case Gap",
+      "evidence": {
+        "algorithm_correctness": "The candidate states the approach 'Check if sum of i and j matches the target and return the indices', which corresponds to iterating over all pairs of elements and returning the pair whose sum equals the target. This procedure solves the Two Sum problem as it will find the unique solution.",
+        "logical_reasoning": "The candidate did not provide any explanation of why the approach works or any justification; only a brief statement of the method.",
+        "concept_coverage": "The candidate mentions checking sums of pairs of indices and returning the indices, demonstrating the concept of brute‑force pairwise comparison needed for the problem.",
+        "completeness": "The answer includes the core approach and the claimed complexities, but omits details such as iteration order, handling of input constraints, or how the result is returned; however the essential idea is present.",
+        "data_structure": "The candidate does not mention any data structure nor describe one; therefore there is insufficient evidence to assess data‑structure choice.",
+        "complexity": "The candidate explicitly states 'O(n^2) time complexity and O(1) space', which matches the complexity of the described brute‑force algorithm.",
+        "edge_cases": "The candidate provides no discussion of edge cases such as duplicate values, negative numbers, or minimal array length, so assessment is not possible."
+      },
+      "current_interviewer_question": "What are the time and space complexities of your solution, and how do you justify them?",
+      "nlp_state": {
+        "original_answer": "O(n^2) time complexity and O(1) space",
+        "normalized_answer": "O(n^2) time complexity and O(1) space",
+        "concepts_detected": [],
+        "reasoning": [],
+        "complexity_claim": {
+          "time": "O(n^2)",
+          "space": "O(1)"
+        },
+        "approach": null,
+        "algorithms": [],
+        "concepts": [],
+        "operations": [],
+        "data_structures": [],
+        "time_complexity": "O(n^2)",
+        "space_complexity": "O(1)",
+        "edge_cases": [],
+        "reasoning_summary": null,
+        "assumptions": [],
+        "optimization": null,
+        "extraction_source": "llm"
+      },
+      "evaluation_status": "assessed"
+    },
+    {
+      "turn_number": 4,
+      "candidate_answer": "i dont understand",
+      "reference_answer_id": "P001-R1",
+      "reference_match_confidence": null,
+      "target_reference_id": "P001-R2",
+      "scores": {
+        "algorithm_correctness": null,
+        "logical_reasoning": null,
+        "concept_coverage": null,
+        "completeness": null,
+        "data_structure": null,
+        "complexity": null,
+        "edge_cases": null
+      },
+      "primary_classification": "Partially Correct",
+      "secondary_classification": null,
+      "adaptive_classifications": [],
+      "primary_adaptive_gap": "Concept Gap",
+      "evidence": {
+        "algorithm_correctness": "The candidate's answer only says \"i dont understand\" and does not describe any algorithm or procedure to solve the problem.",
+        "logical_reasoning": "No reasoning or explanation is provided in the candidate's response.",
+        "concept_coverage": "The candidate does not mention any technical concepts related to the problem.",
+        "completeness": "The answer does not address any part of the required solution (approach, steps, result, etc.).",
+        "data_structure": "No data structure is mentioned or implied in the candidate's response.",
+        "complexity": "The candidate provides no complexity analysis or claims.",
+        "edge_cases": "The candidate does not discuss or mention any edge cases."
+      },
+      "current_interviewer_question": "How does your solution handle cases where duplicate values in the array could be used to form the target sum?",
+      "nlp_state": {
+        "original_answer": "i dont understand",
+        "normalized_answer": "i dont understand",
+        "concepts_detected": [],
+        "reasoning": [],
+        "complexity_claim": {
+          "time": null,
+          "space": null
+        },
+        "approach": null,
+        "algorithms": [],
+        "concepts": [],
+        "operations": [],
+        "data_structures": [],
+        "time_complexity": null,
+        "space_complexity": null,
+        "edge_cases": [],
+        "reasoning_summary": null,
+        "assumptions": [],
+        "optimization": null,
+        "extraction_source": "llm"
+      },
+      "evaluation_status": "unassessed"
+    }
+  ],
+  "current_interviewer_question": "Can you explain how a hash‑map based solution for Two Sum works and what concepts it relies on?",
+  "should_continue": true
+}
