@@ -57,17 +57,27 @@ const request = async <T>(
 
   const raw = await response.text()
 
-  let payload: any = null
-
-  try {
-    payload = raw
-      ? JSON.parse(raw)
-      : null
-  } catch {
+if (!response.ok) {
+  if (response.status === 429) {
     throw new Error(
-      `LeetCode service returned invalid JSON (HTTP ${response.status}).`,
+      'LeetCode is temporarily rate-limiting requests. Please try again shortly.',
     )
   }
+
+  throw new Error(
+    `LeetCode service returned HTTP ${response.status}.`,
+  )
+}
+
+let payload: any = null
+
+try {
+  payload = raw ? JSON.parse(raw) : null
+} catch {
+  throw new Error(
+    'LeetCode service returned an invalid response.',
+  )
+}
 
   if (
     !response.ok ||

@@ -211,7 +211,7 @@ function CreateInterviewModal({ onClose, onSuccess }) {
           setLoadingQuestions(false)
         }
       }
-    }, 0)
+    }, 400)
 
     return () => {
       cancelled = true
