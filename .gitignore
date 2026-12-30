@@ -21,4 +21,5 @@ build/
 
 # OS
 .DS_Store
-Thumbs.dbAI/evaluation/data/states/
+Thumbs.db
+AI/evaluation/data/states/
