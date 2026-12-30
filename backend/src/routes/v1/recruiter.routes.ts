@@ -32,6 +32,8 @@ import {
 } from "../../controllers/recruiters/interview.controller.js";
 
 
+import { getAnalyticsController } from "../../controllers/recruiters/analytics.controller.js";
+
 const router = Router();
 
 
@@ -208,6 +210,14 @@ router.get(
   authenticate,
   requireRole("RECRUITER"),
   getCandidateByIdController,
+);
+
+
+router.get(
+  "/analytics",
+  authenticate,
+  requireRole("RECRUITER"),
+  getAnalyticsController,
 );
 
 
